@@ -216,7 +216,7 @@ Check GitHub's current documentation ("Managing a custom domain for your GitHub 
 Replace these when you have them (nothing has been invented):
 
 - [x] Official logo (images/logo.png, logo-160.png, favicon.png)
-- [ ] Founder photo, name and biography → `about.html` (search for `REPLACE`)
+- [x] Founder profiles → `about.html` (search for `FOUNDER PROFILE`)
 - [ ] YouTube channel URL, WhatsApp number, email, Instagram, address → `js/config.js`
 - [ ] Course durations, modes, fees, batch status → `courses.html`
 - [ ] Registration form link → `registrationFormUrl` in `js/config.js`

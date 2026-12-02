@@ -258,38 +258,116 @@
     }).join("");
   }
 
-  /* ---------- 5. YouTube videos (lightweight embeds) ---------- */
+  /* ---------- 5. YouTube: videos, playlists, Shorts ---------- */
+  // Accepts a full YouTube link or a bare ID; returns { video, list }
+  function ytParse(item) {
+    var raw = String((item && (item.url || item.id)) || "").trim();
+    var out = { video: "", list: "" };
+    if (!raw) return out;
+    if (/^[A-Za-z0-9_-]{11}$/.test(raw)) { out.video = raw; return out; }
+    if (/^(PL|UU|OL|FL)[A-Za-z0-9_-]{10,}$/.test(raw)) { out.list = raw; return out; }
+    var m = raw.match(/[?&]list=([A-Za-z0-9_-]+)/); if (m) out.list = m[1];
+    m = raw.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([A-Za-z0-9_-]{11})/); if (m) out.video = m[1];
+    return out;
+  }
+  function ytEmbed(path) { return "https://www.youtube-nocookie.com/embed/" + path; }
+  function channelTab(tab) {
+    var base = safeUrl(CFG.youtubeChannelUrl);
+    return base ? base.replace(/\/+$/, "") + "/" + tab : "";
+  }
+  function uploadsList() {
+    var id = String(CFG.youtubeChannelId || "");
+    return /^UC[A-Za-z0-9_-]{22}$/.test(id) ? "UU" + id.slice(2) : "";
+  }
+  function facade(id, title, cls) {
+    return '<button class="video-card__frame' + (cls || "") + '" type="button" data-yt="' + esc(id) + '" aria-label="Play video: ' + esc(title || "YouTube video") + '">' +
+      '<img src="https://i.ytimg.com/vi/' + esc(id) + '/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">' +
+      '<span class="video-card__play">' + ICONS.play + "</span></button>";
+  }
+  function bindFacades(host) {
+    $all("[data-yt]", host).forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var f = document.createElement("iframe");
+        f.src = ytEmbed(btn.getAttribute("data-yt") + "?autoplay=1&rel=0");
+        f.title = btn.getAttribute("aria-label").replace("Play video: ", "");
+        f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        f.allowFullscreen = true;
+        if (btn.classList.contains("is-short")) f.className = "is-short";
+        btn.replaceWith(f);
+      });
+    });
+  }
+  function listFrame(listId, title) {
+    return '<iframe src="' + ytEmbed("videoseries?list=" + esc(listId) + "&rel=0") + '" title="' + esc(title) +
+      '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+  }
+
+  function renderLatest() {
+    $all("[data-yt-latest]").forEach(function (host) {
+      var list = uploadsList();
+      if (!list) { host.hidden = true; return; }
+      host.innerHTML = '<div class="yt-latest__player">' + listFrame(list, "Latest videos from " + (CFG.youtubeChannelName || "our channel")) + "</div>";
+    });
+  }
+
   function renderVideos() {
     $all("[data-videos]").forEach(function (host) {
       var limit = parseInt(host.getAttribute("data-limit"), 10) || 99;
-      var vids = (DATA.videos || []).filter(function (v) { return /^[A-Za-z0-9_-]{6,20}$/.test(v.id || ""); });
+      var vids = (DATA.videos || []).map(function (v) { return { v: v, p: ytParse(v) }; }).filter(function (x) { return x.p.video; });
       if (!vids.length) {
-        var n = Math.min(limit, 3), out = "";
-        for (var i = 0; i < n; i++) {
-          out += '<div class="video-card video-card--placeholder"><div class="video-card__frame"><span>' + ICONS.youtube + "Video coming soon</span></div>" +
-            '<p class="video-card__title">New lessons will appear here soon</p></div>';
+        // Nothing featured yet: show the channel's newest uploads automatically
+        var list = uploadsList();
+        if (list && host.hasAttribute("data-fallback-latest")) {
+          host.classList.add("video-grid--single");
+          host.innerHTML = '<div class="yt-latest__player">' + listFrame(list, "Latest videos") + "</div>";
+        } else {
+          host.hidden = true;
         }
-        host.innerHTML = out; return;
+        return;
       }
-      host.innerHTML = vids.slice(0, limit).map(function (v) {
-        return '<div class="video-card">' +
-          '<button class="video-card__frame" type="button" data-yt="' + esc(v.id) + '" aria-label="Play video: ' + esc(v.title) + '">' +
-            '<img src="https://i.ytimg.com/vi/' + esc(v.id) + '/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">' +
-            '<span class="video-card__play">' + ICONS.play + "</span></button>" +
-          (v.category ? '<span class="chip chip--sm">' + esc(v.category) + "</span>" : "") +
-          '<p class="video-card__title">' + esc(v.title) + "</p></div>";
+      host.innerHTML = vids.slice(0, limit).map(function (x) {
+        return '<div class="video-card">' + facade(x.p.video, x.v.title) +
+          (x.v.category ? '<span class="chip chip--sm">' + esc(x.v.category) + "</span>" : "") +
+          '<p class="video-card__title">' + esc(x.v.title) + "</p></div>";
       }).join("");
-      $all("[data-yt]", host).forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var id = btn.getAttribute("data-yt");
-          var f = document.createElement("iframe");
-          f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
-          f.title = btn.getAttribute("aria-label").replace("Play video: ", "");
-          f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-          f.allowFullscreen = true;
-          btn.replaceWith(f);
-        });
-      });
+      bindFacades(host);
+    });
+  }
+
+  function emptyLink(tab, text) {
+    var url = channelTab(tab);
+    return '<p class="empty">' + text + (url ? ' <a href="' + esc(url) + '" target="_blank" rel="noopener">Open on YouTube &rarr;</a>' : "") + "</p>";
+  }
+
+  function renderPlaylists() {
+    var host = $("#playlist-grid");
+    if (!host) return;
+    var items = (DATA.playlists || []).map(function (p) { return { p: p, id: ytParse(p).list }; }).filter(function (x) { return x.id; });
+    if (!items.length) { host.innerHTML = emptyLink("playlists", "Browse all our playlists on the channel."); return; }
+    host.innerHTML = items.map(function (x) {
+      return '<article class="playlist-card"><div class="yt-latest__player">' + listFrame(x.id, x.p.title) + "</div>" +
+        '<div class="playlist-card__body"><h3>' + esc(x.p.title) + "</h3>" +
+        (x.p.description ? "<p>" + esc(x.p.description) + "</p>" : "") +
+        '<a class="link-arrow" href="https://www.youtube.com/playlist?list=' + esc(x.id) + '" target="_blank" rel="noopener">Open playlist on YouTube</a></div></article>';
+    }).join("");
+  }
+
+  function renderShorts() {
+    var host = $("#shorts-grid");
+    if (!host) return;
+    var items = (DATA.shorts || []).map(function (s) { return { s: s, id: ytParse(s).video }; }).filter(function (x) { return x.id; });
+    if (!items.length) { host.innerHTML = emptyLink("shorts", "Watch our latest Shorts on the channel."); host.classList.add("shorts-grid--empty"); return; }
+    host.innerHTML = items.map(function (x) {
+      return '<div class="short-card">' + facade(x.id, x.s.title, " is-short") +
+        (x.s.title ? '<p class="video-card__title">' + esc(x.s.title) + "</p>" : "") + "</div>";
+    }).join("");
+    bindFacades(host);
+  }
+
+  function channelTabLinks() {
+    $all("[data-yt-tab]").forEach(function (a) {
+      var url = channelTab(a.getAttribute("data-yt-tab"));
+      if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; } else { a.hidden = true; }
     });
   }
 
@@ -490,7 +568,11 @@
   buildFooter();
   applyConfig();
   renderAnnouncements();
+  renderLatest();
   renderVideos();
+  renderPlaylists();
+  renderShorts();
+  channelTabLinks();
   renderBooks();
   renderBlog();
   initTabs();

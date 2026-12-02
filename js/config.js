@@ -31,6 +31,8 @@ window.SITE_CONFIG = {
   /* ---------- Social media links ---------- */
   youtubeChannelUrl: "https://www.youtube.com/@TamilGATE",   // e.g. "https://www.youtube.com/@YourChannelHandle"
   youtubeChannelName: "Dreams Gate Academy Tamil",
+  /* Channel ID (starts with UC). Used to show your newest uploads automatically. */
+  youtubeChannelId: "UC9AQH1GUL6mt8Csyo0_MfgA",
   instagramUrl: "https://www.instagram.com/dreamsgate_tn_gov_exams",
   facebookUrl: "https://www.facebook.com/share/p/1C8cZHoEFd",
   telegramUrl: "https://t.me/TNPSC_Circuit_Branch_GATE_AE_RRB",

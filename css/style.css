@@ -428,3 +428,49 @@ tbody tr:nth-child(even) td { background: var(--grey-25); }
 .placeholder-note { border: 1.5px dashed var(--orange-500); background: var(--orange-50); color: #5a3600; padding: 12px 16px; border-radius: var(--radius-sm); font-size: .9rem; }
 .mt-0 { margin-top: 0; } .mt-2 { margin-top: 2rem; } .mb-0 { margin-bottom: 0; } .center { text-align: center; }
 .tabpanel:focus { outline: none; }
+
+/* ---------- YouTube: latest uploads, playlists, Shorts ---------- */
+.yt-latest__player { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: var(--navy-900); box-shadow: var(--shadow); }
+.yt-latest__player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-grid--single { grid-template-columns: 1fr !important; max-width: 860px; margin-left: auto; margin-right: auto; }
+.yt-tabs { display: flex; flex-wrap: wrap; gap: 10px; }
+.playlist-grid { display: grid; gap: 22px; }
+.playlist-card { background: #fff; border: 1px solid var(--grey-100); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
+.playlist-card .yt-latest__player { border-radius: 0; box-shadow: none; }
+.playlist-card__body { padding: 16px 18px 18px; }
+.playlist-card__body h3 { font-size: 1.02rem; margin-bottom: .3em; }
+.playlist-card__body p { font-size: .9rem; color: var(--grey-700); margin-bottom: .6em; }
+.shorts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.shorts-grid--empty { display: block; }
+.short-card .video-card__frame, .short-card iframe { aspect-ratio: 9 / 16; width: 100%; border: 0; border-radius: var(--radius); }
+.short-card .video-card__play svg { width: 52px; height: 37px; }
+
+/* ---------- Founder profiles (About page) ---------- */
+.profiles { display: grid; gap: 28px; }
+.profile { background: #fff; border: 1px solid var(--grey-100); border-top: 5px solid var(--teal-600); border-radius: 20px; padding: 24px; box-shadow: var(--shadow); }
+.profile__head { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; }
+.profile__mono { width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; background: linear-gradient(135deg, var(--navy-900), var(--navy-800) 60%, var(--teal-600)); color: #fff; font: 700 1.3rem var(--font-head); box-shadow: inset 0 -4px 0 #c9a13b; }
+.profile__name { font-size: 1.35rem; margin: 0; }
+.profile__role { margin: 2px 0 0; color: var(--teal-700); font-weight: 600; font-size: .95rem; }
+.profile__pos { margin: 2px 0 0; color: var(--grey-500); font-size: .88rem; }
+.profile__in { grid-column: 1 / -1; justify-self: start; }
+.profile__bio { margin: 18px 0; color: var(--grey-700); }
+.profile__stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 22px; }
+.pstat { background: var(--grey-50); border-radius: 12px; padding: 12px 14px; }
+.pstat strong { display: block; font: 700 1.5rem/1.1 var(--font-head); color: var(--navy-900); }
+.pstat span { font-size: .8rem; color: var(--grey-500); }
+.profile h4 { font-family: var(--font-head); font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--navy-800); margin: 0 0 10px; }
+.profile__grid { display: grid; gap: 22px; }
+.profile__grid h4 + .profile__chips + h4, .profile__chips + h4 { margin-top: 18px; }
+.profile__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.profile .feature-list { font-size: .92rem; }
+.edu { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--teal-100); }
+.edu li { position: relative; padding: 0 0 14px 18px; margin: 0; }
+.edu li::before { content: ""; position: absolute; left: -7px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 3px solid var(--teal-600); }
+.edu strong { display: block; color: var(--navy-900); font-size: .95rem; }
+.edu span { display: block; font-size: .86rem; color: var(--grey-700); }
+.edu em { font-style: normal; font-size: .8rem; color: var(--teal-700); font-weight: 600; }
+.profile__more { margin-top: 18px; border-top: 1px solid var(--grey-100); padding-top: 14px; }
+.profile__more summary { cursor: pointer; font-weight: 600; color: var(--teal-700); }
+.profile__more ul { font-size: .9rem; }
+.profile__more .profile__grid { margin-top: 14px; }

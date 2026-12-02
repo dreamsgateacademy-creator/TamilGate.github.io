@@ -32,19 +32,29 @@ Copy this block and paste it **at the top** of the list (just after `announcemen
 - Delete the three blocks marked `placeholder: true` once you have real announcements.
 - The Home page shows the first 3 announcements.
 
-## 2. Add a YouTube video
+## 2. YouTube videos, playlists and Shorts
 
-File: `js/content.js` → `videos`
+**Newest uploads appear automatically.** The YouTube page, Home page and GATE page show a player with your channel's latest uploads (from `youtubeChannelId` in `js/config.js`). You don't have to do anything when you upload a new video.
 
-1. Open the video on YouTube and copy its link, e.g. `https://www.youtube.com/watch?v=AbCdEf12345`.
-2. The ID is the part after `v=` → `AbCdEf12345`. (For `youtu.be/AbCdEf12345` links, it's the part after the `/`.)
-3. Add at the top of the list:
+To **feature** particular videos, playlists or Shorts, open `js/content.js`. On YouTube click **Share → Copy link**, then paste the link at the top of the right list:
 
 ```js
-    { id: "AbCdEf12345", title: "GATE EE – Network Theorems Explained", category: "GATE" },
+  videos: [
+    { url: "https://youtu.be/AbCdEf12345", title: "GATE EE – Network Theorems", category: "GATE" },
+  ],
+
+  playlists: [
+    { url: "https://www.youtube.com/playlist?list=PLxxxxxxxxxxxx", title: "GATE EE Full Course", description: "Subject-wise lessons" },
+  ],
+
+  shorts: [
+    { url: "https://www.youtube.com/shorts/AbCdEf12345", title: "Ohm's Law in 60 seconds" },
+  ],
 ```
 
-The newest 3 videos appear on the Home and GATE pages; all videos appear on the YouTube page.
+- Any YouTube link format works, including links ending in `?si=...`.
+- Featured videos replace the automatic player on the Home and GATE pages (first 3 are shown).
+- The "All videos", "Shorts" and "Playlists" buttons open those tabs of your channel.
 
 ## 3. Add a new PDF publication (Study Materials)
 
@@ -126,7 +136,7 @@ File: `js/config.js` – email, WhatsApp number, address, YouTube, Instagram, Fa
 ## 8. Replace the logo and founder photo
 
 - **Logo:** upload your logo (PNG or SVG, transparent background, about 300×90 px) to `images/` and set `logoImage: "images/your-logo.png"` in `js/config.js`.
-- **Founder:** upload the photo to `images/founder.jpg`, then in `about.html` change `images/founder-placeholder.svg` to `images/founder.jpg`, update the `alt` text, the name and the biography (search for `REPLACE`).
+- **Founder profiles:** in `about.html`, search for `FOUNDER PROFILE`. Each profile is one `<article>` block — edit the text inside it. The initials badge (`profile__mono`) is used instead of a photo.
 
 ## 9. Change colours or fonts
 

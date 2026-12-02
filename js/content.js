@@ -48,14 +48,34 @@ window.SITE_CONTENT = {
     }
   ],
 
-  /* ---------------- YOUTUBE VIDEOS ----------------
-     id = the code after "watch?v=" in the video link.
-     Example: https://www.youtube.com/watch?v=AbCdEf12345  → id: "AbCdEf12345"
+  /* ---------------- YOUTUBE ----------------
+     Just COPY THE LINK from YouTube (Share → Copy link) and paste it
+     between the quotes. Any YouTube link format works:
+       https://www.youtube.com/watch?v=XXXXXXXXXXX
+       https://youtu.be/XXXXXXXXXXX
+       https://www.youtube.com/shorts/XXXXXXXXXXX
+       https://www.youtube.com/playlist?list=PLXXXXXXXXXXXXXXXX
+     The newest videos from the channel already appear automatically
+     (see youtubeChannelId in config.js). Use these lists to FEATURE
+     particular videos, playlists and Shorts.
+
      category options: "GATE", "Electrical Engineering", "GATE EE & IN",
                        "Exam Updates", "Career Guidance",
                        "Higher Education", "Technical Education"      */
+
+  /* Featured videos (newest first). Home and GATE pages show the first 3. */
   videos: [
-    // { id: "VIDEO_ID_HERE", title: "Video title", category: "GATE" },
+    // { url: "https://youtu.be/XXXXXXXXXXX", title: "Video title", category: "GATE" },
+  ],
+
+  /* Playlists, e.g. "GATE EE Full Course", "Higher Education Series" */
+  playlists: [
+    // { url: "https://www.youtube.com/playlist?list=PLXXXXXXXXXXXX", title: "Playlist title", description: "One line about it" },
+  ],
+
+  /* Shorts */
+  shorts: [
+    // { url: "https://www.youtube.com/shorts/XXXXXXXXXXX", title: "Short title" },
   ],
 
   /* ---------------- STUDY MATERIALS / DIGITAL BOOKS ----------------

@@ -29,8 +29,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Sora:wght@600;700&amp;display=swap">
 
-  <link rel="stylesheet" href="css/style.css?v=3">
-  <link rel="stylesheet" href="css/responsive.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/responsive.css?v=5">
 </head>
 <body data-page="about" data-root="">
   <div id="site-header"></div>
@@ -85,21 +85,80 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="founders">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Founder</span>
-          <h2>Meet the founder</h2>
+          <span class="eyebrow">Founders</span>
+          <h2>Meet the founders</h2>
+          <p class="lead">Dreams Gate Academy is led by electrical engineering educators who bring classroom, research and academic-leadership experience to every lesson.</p>
         </div>
-        <div class="founder">
-          <!-- REPLACE: put the founder photo in images/ (e.g. images/founder.jpg) and update src and alt below -->
-          <img class="founder__photo" src="images/founder-placeholder.svg" width="180" height="180" alt="Founder photograph placeholder">
-          <div>
-            <h3 class="mb-0"><span class="ph">[Founder name — to be added]</span></h3>
-            <p class="founder__role">Founder &amp; Content Creator – Dreams Gate Academy</p>
-            <!-- REPLACE: the founder biography below -->
-            <p class="placeholder-note">Founder biography to be added. This space can describe the founder's background, teaching focus and the story behind Dreams Gate Academy.</p>
+        <div class="profiles">
+        <!-- FOUNDER PROFILE: Dr. G. S. Satheesh Kumar -->
+        <article class="profile" id="satheesh-kumar">
+          <header class="profile__head">
+            <span class="profile__mono" aria-hidden="true">GS</span>
+            <div>
+              <h3 class="profile__name">Dr. G. S. Satheesh Kumar</h3>
+              <p class="profile__role">Founder &amp; Content Creator – Dreams Gate Academy</p>
+              <p class="profile__pos">Associate Professor, Department of Electrical and Electronics Engineering, Erode Sengunthar Engineering College</p>
+            </div>
+            <a class="btn btn--outline btn--sm profile__in" href="https://www.linkedin.com/in/dr-g-s-satheesh-kumar-a358189b/" target="_blank" rel="noopener">LinkedIn profile</a>
+          </header>
+          <p class="profile__bio">An electrical engineering educator with more than 16 years of experience in teaching, research and academic administration. His own path — from a Diploma in EEE to a B.E., M.E. and Ph.D. — mirrors the journey Dreams Gate Academy helps students plan. He heads the Centre of Excellence for Electric Vehicles at his institution, and his research spans smart grids, electric vehicles and battery management systems. He believes meaningful, joyful education is the foundation for student success and social transformation.</p>
+          <div class="profile__stats"><div class="pstat"><strong>16+</strong><span>years in teaching &amp; research</span></div><div class="pstat"><strong>12</strong><span>journal papers (peer-reviewed)</span></div><div class="pstat"><strong>4</strong><span>patents registered with Indian IPR</span></div><div class="pstat"><strong>2</strong><span>books / book chapters</span></div></div>
+          <div class="profile__grid">
+            <div>
+              <h4>Education</h4>
+              <ul class="edu"><li><strong>Ph.D. – Smart Grid Technology</strong><span>Anna University</span><em>2019</em></li><li><strong>M.E. – Embedded System Technology</strong><span>K.S.R. College of Engineering, Tiruchengode</span><em>2010</em></li><li><strong>B.E. – Electrical &amp; Electronics Engineering</strong><span>Erode Sengunthar Engineering College, Perundurai</span><em>2005</em></li><li><strong>Diploma – Electrical &amp; Electronics Engineering</strong><span>Kongu Polytechnic College, Perundurai</span><em>2002</em></li></ul>
+            </div>
+            <div>
+              <h4>Areas of expertise</h4>
+              <div class="profile__chips"><span class="chip">Smart Grid Technologies</span><span class="chip">Electric Vehicles</span><span class="chip">Battery Management Systems</span><span class="chip">Power Electronics</span><span class="chip">Renewable Energy Systems</span><span class="chip">Energy Storage</span><span class="chip">Microgrids</span><span class="chip">Embedded Systems</span><span class="chip">IoT for Smart Energy</span><span class="chip">AI in Energy Systems</span></div>
+              <h4>Academic leadership</h4>
+              <ul class="feature-list"><li>Head – Centre of Excellence for Electric Vehicles (battery testing, battery design and energy-storage applications)</li><li>Head of Department (In-Charge)</li><li>Vice President – Institution's Innovation Council (IIC)</li><li>IQAC Overall Activity Coordinator and NBA Coordinator; NAAC contributor</li><li>Coordinator – NITI Aayog INNOVA TN Programme and startup promotion activities</li></ul>
+            </div>
           </div>
+          <details class="profile__more">
+            <summary>More: publications, funding &amp; memberships</summary>
+            <div class="profile__grid">
+              <div><h4>Selected publications</h4><ul><li>Investigation of Active Cell Balancing Performance for Series Connected Lithium-Ion Cells in Electric Vehicle Applications — <em>IET Power Electronics</em>, 2023</li><li>Modeling and Simulation of Single- and Double-Diode PV Solar Cell Models — Springer, 2021</li><li>Design and Implementation of Intelligent Energy Control for Tariff Management Using Multi-Agent System in Smart/Micro Grid — Wiley</li><li>Electromagnetic Interference Shielding and Mechanical and Hydrophobic Properties of Papaya Peel Biocarbon and Banana Fiber-Reinforced Epoxy Composite — 2024</li></ul></div>
+              <div><h4>Funding &amp; memberships</h4><ul><li>Research and programme funding from the Tamil Nadu State Council for Science and Technology (TNSCST), AICTE (ATAL online FDP) and the Indian National Academy of Engineering (INAE)</li><li>Member – Institution of Engineers (India), Indian Society for Technical Education (ISTE) and Indian Society of Systems for Science and Engineering (ISSE)</li><li>Organiser of electrical safety and energy-conservation awareness programmes for government higher secondary school students</li></ul></div>
+            </div>
+          </details>
+        </article>
+        <!-- FOUNDER PROFILE: Tamil Selvi S -->
+        <article class="profile" id="tamil-selvi">
+          <header class="profile__head">
+            <span class="profile__mono" aria-hidden="true">TS</span>
+            <div>
+              <h3 class="profile__name">Tamil Selvi S</h3>
+              <p class="profile__role">Co-Founder – Dreams Gate Academy</p>
+              <p class="profile__pos">Assistant Professor, Department of Electrical and Electronics Engineering, Erode Sengunthar Engineering College</p>
+            </div>
+            <a class="btn btn--outline btn--sm profile__in" href="https://www.linkedin.com/in/tmil-selvi-92289776" target="_blank" rel="noopener">LinkedIn profile</a>
+          </header>
+          <p class="profile__bio">An educator in electrical and electronics engineering since 2012, known for bringing technology-based teaching and assessment into the classroom. She specialises in power electronics and drives, and her research and patents focus on smart grids, electric-vehicle charging and IoT-based energy systems. She is currently pursuing a Ph.D. in Smart Grid at Anna University and is passionate about the academic development and success of every student.</p>
+          <div class="profile__stats"><div class="pstat"><strong>13+</strong><span>years in teaching</span></div><div class="pstat"><strong>7</strong><span>research papers published</span></div><div class="pstat"><strong>4</strong><span>published patent applications</span></div><div class="pstat"><strong>1</strong><span>book chapter (IntechOpen)</span></div></div>
+          <div class="profile__grid">
+            <div>
+              <h4>Education</h4>
+              <ul class="edu"><li><strong>Ph.D. – Smart Grid (pursuing, part-time)</strong><span>Anna University</span><em>Since 2021</em></li><li><strong>M.E. – Power Electronics and Drives</strong><span>Muthayammal Engineering College, Rasipuram · First class with distinction</span><em>2012</em></li><li><strong>B.E. – Electrical &amp; Electronics Engineering</strong><span>PGP College of Engineering and Technology, Namakkal · First class</span><em>2009</em></li></ul>
+            </div>
+            <div>
+              <h4>Areas of expertise</h4>
+              <div class="profile__chips"><span class="chip">Power Electronics and Drives</span><span class="chip">Electromagnetic Theory</span><span class="chip">Demand Side Management</span><span class="chip">Energy Auditing</span><span class="chip">Smart Grids</span><span class="chip">EV Charging</span><span class="chip">IoT for Energy Systems</span></div>
+              <h4>Academic leadership</h4>
+              <ul class="feature-list"><li>Assistant Academic Director</li><li>IQAC Academic Coordinator</li><li>Accreditation and ranking work – NBA, NAAC, NIRF and Anna University inspection</li><li>Coordinator of national and international conferences, and resource person for electrical safety and energy-conservation awareness programmes in government schools</li></ul>
+            </div>
+          </div>
+          <details class="profile__more">
+            <summary>More: publications, certifications &amp; memberships</summary>
+            <div class="profile__grid">
+              <div><h4>Selected publications</h4><ul><li>Enhancing Efficiency of Electrical Vehicle Charging by Using Ky-Boost Converter — <em>Journal of Controller and Converter</em>, 2024</li><li>Modeling and Simulation of Single and Double Diode PV Solar Cell Model for Renewable Energy Power Solution — <em>Environmental Science and Pollution Research</em> (Springer), 2021</li><li>Integrated DC-DC Converter for Grid Tied Bi-Directional Electric Vehicle Charging — 2021</li><li>Book chapter: Application of Multi-Agent System in Power System Engineering — in <em>Multi-Agent Systems – Theory and Application</em>, IntechOpen</li></ul></div>
+              <div><h4>Certifications &amp; memberships</h4><ul><li>NPTEL courses: Fundamentals of Electrical Engineering; Responsible and Safe AI Systems</li><li>Workshops at NIT Calicut, IIITDM Kancheepuram and PSG College of Technology on AI, EV/smart-grid converters and electric drives</li><li>Programme funding from TNSCST and AICTE (ATAL FDP)</li><li>Member – IEEE; Life Member – ISTE, ISSS, ISSE and ECS</li></ul></div>
+            </div>
+          </details>
+        </article>
         </div>
       </div>
     </section>
@@ -138,8 +197,8 @@
   <div id="site-footer"></div>
   <noscript><p class="container center muted">&copy; Dreams Gate Academy · <a href="privacy.html">Privacy Policy</a></p></noscript>
 
-  <script src="js/config.js?v=3" defer></script>
-  <script src="js/content.js?v=3" defer></script>
-  <script src="js/main.js?v=3" defer></script>
+  <script src="js/config.js?v=5" defer></script>
+  <script src="js/content.js?v=5" defer></script>
+  <script src="js/main.js?v=5" defer></script>
 </body>
 </html>
