@@ -18,7 +18,7 @@ window.SITE_CONFIG = {
 
   /* Path to your official logo image, e.g. "images/logo.png".
      Leave "" to show the text-based logo treatment instead. */
-  logoImage: "",
+  logoImage: "images/logo-160.png",
 
   /* ---------- Contact details (REPLACE THE PLACEHOLDERS) ---------- */
   email: "dreamsgateacademy@gmail.com",            // e.g. "info@example.com"

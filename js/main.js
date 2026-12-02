@@ -62,7 +62,9 @@
 
   function logoMarkup() {
     if (CFG.logoImage) {
-      return '<img class="brand__img" src="' + esc(safeUrl(CFG.logoImage)) + '" alt="' + esc(CFG.academyName) + ' logo" height="44">';
+      return '<img class="brand__img" src="' + esc(safeUrl(CFG.logoImage)) + '" alt="' + esc(CFG.academyName) + ' logo" width="52" height="52">' +
+        '<span class="brand__text"><span class="brand__name">DREAMS GATE <span>ACADEMY</span></span>' +
+        '<span class="brand__tag">' + esc(CFG.tagline || "") + '</span></span>';
     }
     return '<span class="brand__mark" aria-hidden="true">DG</span>' +
       '<span class="brand__text"><span class="brand__name">DREAMS GATE <span>ACADEMY</span></span>' +
