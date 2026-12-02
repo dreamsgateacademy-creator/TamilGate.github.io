@@ -49,12 +49,12 @@
   /* ---------- 1. Header & navigation ---------- */
   var NAV = [
     { href: "index.html", label: "Home", key: "home" },
-    { href: "about.html", label: "About Us", key: "about" },
+    { href: "about.html", label: "About Us", short: "About", key: "about" },
     { href: "courses.html", label: "Courses", key: "courses" },
-    { href: "gate-preparation.html", label: "GATE Preparation", key: "gate" },
-    { href: "bhel-psu.html", label: "PSU & BHEL Preparation", key: "psu" },
-    { href: "higher-education.html", label: "Higher Education Guidance", key: "higher" },
-    { href: "study-materials.html", label: "Study Materials", key: "materials" },
+    { href: "gate-preparation.html", label: "GATE Preparation", short: "GATE", key: "gate" },
+    { href: "bhel-psu.html", label: "PSU & BHEL Preparation", short: "PSU & BHEL", key: "psu" },
+    { href: "higher-education.html", label: "Higher Education Guidance", short: "Higher Education", key: "higher" },
+    { href: "study-materials.html", label: "Study Materials", short: "Materials", key: "materials" },
     { href: "youtube.html", label: "YouTube", key: "youtube" },
     { href: "blog.html", label: "Blog", key: "blog" },
     { href: "contact.html", label: "Contact Us", key: "contact", cta: true }
@@ -74,7 +74,7 @@
     if (!host) return;
     var links = NAV.map(function (n) {
       var cur = n.key === PAGE ? ' aria-current="page"' : "";
-      return '<li><a class="nav__link' + (n.cta ? " nav__link--cta" : "") + '" href="' + ROOT + n.href + '"' + cur + ">" + esc(n.label) + "</a></li>";
+      return '<li><a class="nav__link' + (n.cta ? " nav__link--cta" : "") + '" href="' + ROOT + n.href + '"' + cur + ">" + (n.short ? '<span class="nav__full">' + esc(n.label) + '</span><span class="nav__short">' + esc(n.short) + "</span>" : esc(n.label)) + "</a></li>";
     }).join("");
     host.innerHTML =
       '<a class="skip-link" href="#main">Skip to main content</a>' +

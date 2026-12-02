@@ -4,4 +4,4 @@ Allow: /
 Disallow: /blog/post-template.html
 
 # Replace YOUR-USERNAME with your GitHub username
-Sitemap: https://YOUR-USERNAME.github.io/sitemap.xml
+Sitemap: https://dreamsgateacademy-creator.github.io/TamilGate.github.io/sitemap.xml
