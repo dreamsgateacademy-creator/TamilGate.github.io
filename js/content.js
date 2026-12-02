@@ -59,7 +59,7 @@ window.SITE_CONTENT = {
      (see youtubeChannelId in config.js). Use these lists to FEATURE
      particular videos, playlists and Shorts.
 
-     category options: "GATE", "Electrical Engineering", "GATE EE & IN",
+     category options: "GATE", "Electrical Engineering", "GATE EE, EC & IN",
                        "Exam Updates", "Career Guidance",
                        "Higher Education", "Technical Education"      */
 

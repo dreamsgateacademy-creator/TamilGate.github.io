@@ -143,10 +143,9 @@
             socialLinks() +
           "</div>" +
           '<div><h2 class="footer__title">Programmes</h2><ul class="footer__links">' +
-            '<li><a href="' + ROOT + 'gate-preparation.html">GATE EE &amp; IN Preparation</a></li>' +
+            '<li><a href="' + ROOT + 'gate-preparation.html">GATE EE, EC &amp; IN Preparation</a></li>' +
             '<li><a href="' + ROOT + 'bhel-psu.html">PSU &amp; BHEL Preparation</a></li>' +
             '<li><a href="' + ROOT + 'courses.html#government">TNPSC &amp; RRB JE Guidance</a></li>' +
-            '<li><a href="' + ROOT + 'courses.html#technical">Technical Education</a></li>' +
             '<li><a href="' + ROOT + 'higher-education.html">Higher Education Guidance</a></li>' +
           "</ul></div>" +
           '<div><h2 class="footer__title">Resources</h2><ul class="footer__links">' +
@@ -492,9 +491,8 @@
       }
     }
 
-    if (!connected) {
-      var note = $("#form-not-connected");
-      if (note) note.hidden = false;
+    if (!connected && window.console) {
+      console.info("Enquiry form: Google Form not connected yet - enquiries are sent by WhatsApp/email. See README.md.");
     }
 
     function setError(input, msg) {
@@ -528,11 +526,30 @@
       if (form.elements.website && form.elements.website.value) return; // spam trap
       if (!validate()) return;
       if (!connected) {
-        status.className = "form-status form-status--warn";
-        status.innerHTML = "The online form is not connected yet. " +
-          (CFG.whatsappNumber ? 'Please <a href="' + waLink() + '" target="_blank" rel="noopener">message us on WhatsApp</a>.' :
-           CFG.email ? 'Please email us at <a href="mailto:' + esc(CFG.email) + '">' + esc(CFG.email) + "</a>." :
-           "Please try again later.");
+        // No Google Form yet: send the enquiry by WhatsApp (or email) with all details filled in
+        var f = form.elements;
+        var lines = [
+          "New enquiry – " + (CFG.academyName || ""),
+          "Name: " + f.name.value.trim(),
+          "Email: " + f.email.value.trim(),
+          "Mobile: " + f.mobile.value.trim(),
+          "District: " + f.district.value,
+          "Qualification: " + f.qualification.value,
+          "Interested course: " + f.course.value
+        ];
+        if (f.message.value.trim()) lines.push("Message: " + f.message.value.trim());
+        var text = lines.join("\n");
+        var target = CFG.whatsappNumber ? waLink(text) :
+          CFG.email ? "mailto:" + CFG.email + "?subject=" + encodeURIComponent("Enquiry – " + f.course.value) + "&body=" + encodeURIComponent(text) : "";
+        status.className = "form-status form-status--ok";
+        if (target) {
+          status.innerHTML = 'Almost done! ' + (CFG.whatsappNumber ? "WhatsApp" : "Your email app") +
+            ' will open with your enquiry filled in — just press <strong>Send</strong>. If it does not open, <a href="' + esc(target) + '" target="_blank" rel="noopener">tap here</a>.';
+          window.open(target, "_blank", "noopener");
+        } else {
+          status.className = "form-status form-status--warn";
+          status.textContent = "Online enquiries will open soon. Please try again later.";
+        }
         return;
       }
       var data = new FormData();
