@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 80" role="img" aria-label="Dreams Gate Academy text logo placeholder">
+  <!-- PLACEHOLDER: replace with the official Dreams Gate Academy logo file. -->
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2545"/><stop offset=".6" stop-color="#13325e"/><stop offset="1" stop-color="#0e8c86"/></linearGradient></defs>
+  <rect x="4" y="8" width="64" height="64" rx="15" fill="url(#g)"/><rect x="4" y="66" width="64" height="6" fill="#f28c28"/>
+  <text x="36" y="49" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="24" fill="#fff">DG</text>
+  <text x="84" y="40" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="22" letter-spacing="1" fill="#0b2545">DREAMS GATE <tspan fill="#0e8c86">ACADEMY</tspan></text>
+  <text x="84" y="62" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#5c6b80">Learn Today. Lead Tomorrow.</text>
+</svg>
